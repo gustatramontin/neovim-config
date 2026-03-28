@@ -1,4 +1,4 @@
-vim.cmd("colorscheme rose-pine")
+vim.cmd("colorscheme rose-pine-moon")
 
 local o = vim.opt
 local map = vim.keymap.set
@@ -14,6 +14,16 @@ vim.schedule(function()
 	o.clipboard = "unnamedplus"
 	o.undofile = true
 end)
+
+-- replace tabs to spaces
+o.tabstop = 2
+o.softtabstop = 2
+o.shiftwidth = 2
+o.expandtab = true
+-- Optional: enable smart indentation based on syntax
+o.autoindent = true 
+o.smartindent = true
+
 
 o.ignorecase = true
 o.smartcase = true
@@ -31,3 +41,5 @@ map('i', '<A-h>', '<Esc>lhi')
 
 map('n', '<Tab>', 'gt')
 map('n', '<S-Tab>', 'gT')
+
+map('n', '<Leader>e', '<cmd> Lexplore <CR>')
