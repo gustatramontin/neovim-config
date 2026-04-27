@@ -1,11 +1,11 @@
-vim.cmd("colorscheme rose-pine-moon")
+vim.cmd("colorscheme retrobox")
 
 local o = vim.opt
 local map = vim.keymap.set
 
-o.number = true
+o.relativenumber = true
 o.cursorline = true
-o.splitbelow = false
+o.splitbelow = true
 o.splitright= true
 
 o.swapfile = false
@@ -43,3 +43,10 @@ map('n', '<Tab>', 'gt')
 map('n', '<S-Tab>', 'gT')
 
 map('n', '<Leader>e', '<cmd> Lexplore <CR>')
+--map('n', '<Esc>', '<cmd>nohlsearch<CR>')
+map('n', '<Esc>', function() 
+  vim.cmd("nohlsearch")
+  require('notify').dismiss() 
+end)
+
+map('n', '<Leader>y', '<cmd>%y<CR>')

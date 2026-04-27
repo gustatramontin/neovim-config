@@ -13,6 +13,19 @@ vim.opt.rtp:prepend(lazypath)
 
 vim.g.mapleader = " "
 
+-- Enable the clangd config we just created
+vim.lsp.enable('clangd')
+vim.lsp.enable('typescript')
+
+-- Global LSP settings (shared across all servers)
+vim.lsp.config('*', {
+  root_markers = { '.git' },
+  on_attach = function(client, bufnr)
+    -- Custom keymaps or settings on attach
+    -- (Note: 0.11+ already has many grn, gra, grr defaults)
+  end,
+})
+
 require("lazy").setup({
 	{ import = "plugins" }
 })
